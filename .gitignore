@@ -13,3 +13,5 @@ mlruns/
 *.db
 *.tar.bz2
 !evaluation/
+!artifacts/
+!artifacts/adapter_model.safetensors

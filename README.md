@@ -2,6 +2,49 @@
 
 SchemaTune is a CPU-first training and evaluation system for schema-constrained SQLite query generation. It trains adapters on a public, real dataset using PyTorch, Hugging Face Transformers and PEFT rather than calling a proprietary inference API. It is independent of FinSight and SentinelOps.
 
+## Measured CPU training results (v0.1)
+
+| Measured quantity | Result |
+|---|---:|
+| Public dataset questions (official splits) | 80,654 |
+| Qwen base parameters | 494,032,768 |
+| Qwen LoRA trainable parameters | 90,112 (0.01824% including adapter parameters) |
+| Qwen optimizer updates / training examples | 16 / 64 |
+| Qwen held-out development loss (4 unique tables) | 1.21495 → 0.50798 (58.19% relative reduction) |
+| Qwen peak process RSS | 3,276.92 MiB |
+| Qwen elapsed training (includes initialization / validation) | 703.05 s |
+| Serialized Qwen adapter | 362,544 bytes |
+| Unit tests | 25 passed, including actual causal-loss gradient equivalence |
+| Reference SQL execution audit | 192 / 192 sampled annotations executed |
+
+The **actual learned adapter** is in [artifacts/](artifacts/); [training trace](evaluation/qwen_training.json), [MLflow metrics](evaluation/mlflow_metrics.json), [TensorBoard event](evaluation/tensorboard.tfevents), and [SHA-256 manifest](artifacts/manifest.json). The development loss is teacher-forced token NLL, not answer accuracy. A tiny four-table development set does not establish generalization.
+
+### Held-out execution evaluation
+
+The paired runs below use 12 distinct WikiSQL test tables with the same seed, model revision and generation budget. All 12 gold queries executed successfully.
+
+| Inference method | Correct SQL execution | Valid SQL | Mean generation latency |
+|---|---:|---:|---:|
+| Pretrained zero-shot | 0/12 | 0/12 | 26.54 s |
+| Trained LoRA adapter | 0/12 | 0/12 | 29.46 s |
+
+[Zero-shot cases](evaluation/qwen-zero.json), [adapter cases](evaluation/qwen-tuned.json), [paired metrics](evaluation/qwen-comparison.json). The trained model often generated nonexistent table or column identifiers: **the loss improvement did not translate into execution accuracy**. This is a negative but informative result, and is not a production-ready SQL generator. A two-example few-shot baseline is implemented in the evaluation CLI; inspect any separately published results in [evaluation/](evaluation/). Future work: train on more diverse tables, tune on the development split, and apply schema-aware constrained decoding.
+
+The local FastAPI smoke check also passed health, numeric execution, unsafe write rejection and invalid schema validation with a mocked generator. The actual model was used in the CLI generation benchmarks; the HTTP smoke test is not an end-to-end LLM quality claim.
+
+### Compact-model LoRA and full-tuning comparison
+
+Separate matched CPU feasibility study with SmolLM2-135M-Instruct (Apache-2.0, revision 12fd25f77366fa6b3b4b768ec3050bf629380bac). Each trial uses the same 8 distinct training tables, 2 dev tables, 2 optimizer updates, 216 supervised tokens, and same batch geometry.
+
+| Method | Learning rate | Trainable params | Final dev NLL | Peak RSS (MiB) |
+|---|---:|---:|---:|---:|
+| LoRA r4 | 0.001 | 30,720 | 1.93135 | 1,190.67 |
+| LoRA r8 | 0.001 | 61,440 | 1.92341 | 1,190.39 |
+| LoRA r8 | 0.0003 | 61,440 | 1.93502 | 1,190.30 |
+| Full fine-tuning | 0.0001 | 134,515,008 | 0.72987 | 3,514.90 |
+
+Shared initial dev loss: 1.93959. The full-tuned model had lower dev loss in this tiny pilot, while the rank-8 LoRA process used about 66% less peak RSS. This is a **feasibility / memory study**, not a statistically meaningful ranking; full training uses a different LR and only two updates. [Raw study logs](evaluation/compact_study.json), [study config](configs/compact-study.json).
+
 ## Architecture
 
 ```mermaid
@@ -71,7 +114,7 @@ tensorboard --logdir runs/qwen-r8/tensorboard
 ## Local inference API
 
 ```bash
-export SCHEMATUNE_ADAPTER=runs/qwen-r8/adapter
+export SCHEMATUNE_ADAPTER=artifacts
 uvicorn schematune.api:app --host 127.0.0.1 --port 8000
 ```
 
@@ -86,12 +129,12 @@ The optional rows are evaluated in a fresh in-memory SQLite database, not agains
 For an authorized Hugging Face account, upload only the adapter (not private training data or optimizer state):
 ```bash
 huggingface-cli login
-huggingface-cli upload YOUR_HF_USERNAME/schematune-qwen-lora runs/qwen-r8/adapter . --repo-type model
+huggingface-cli upload YOUR_HF_USERNAME/schematune-qwen-lora artifacts . --repo-type model
 ```
 
 ## Evaluation and limitations
 
-See [evaluation protocol](evaluation/README.md). This is a small CPU pilot, not a complete WikiSQL/Spider benchmark. The base may have encountered WikiSQL in pretraining, so table-ID disjointness guards only the supervised project's split. The read-only evaluator treats invalid predictions as incorrect and reports unexecutable gold separately. No general multi-table SQL ability is claimed. The dataset is single-table; joins and nested queries are **not measured**. Training/inference results are published only after real runs complete.
+See [evaluation protocol](evaluation/README.md). This is a small CPU pilot, not a complete WikiSQL/Spider benchmark. SmolLM2 study results are reported independently from Qwen. The base may have encountered WikiSQL in pretraining, so table-ID disjointness guards only the supervised project's split. The read-only evaluator treats invalid predictions as incorrect and reports unexecutable gold separately. No general multi-table SQL ability is claimed. The dataset is single-table; joins and nested queries are **not measured**. Published results are small real runs; any incomplete evaluation is explicitly labeled.
 
 ## License
 
