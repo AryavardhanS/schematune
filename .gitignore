@@ -15,3 +15,6 @@ mlruns/
 !evaluation/
 !artifacts/
 !artifacts/adapter_model.safetensors
+
+!artifacts/structured/
+!artifacts/structured/*.safetensors
