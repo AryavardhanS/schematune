@@ -1,0 +1,60 @@
+{
+  "base_model": "google/bert_uncased_L-2_H-128_A-2",
+  "base_revision": "30b0a37ccaaa32f332884b96992754e246e48c5f",
+  "base_sha256": "7fb69ad9f6866d8983183c930e33828f326470bf6ad8bbb2ad4ed957a92e9414",
+  "mode": "last",
+  "threshold": null,
+  "selected_checkpoint": "initial-3epochs",
+  "trainable_parameters": 283376,
+  "total_parameters": 4454512,
+  "weights": {
+    "frozen.safetensors": {
+      "bytes": 341624,
+      "sha256": "5d9ceed649f9ce18e9daa1e80e073bdb27b693e312f1f8cbab3a2debe468ccf1"
+    },
+    "best.safetensors": {
+      "bytes": 1136552,
+      "sha256": "51016e4c87e5a03ec5dc771342a8abffc40df8f4884a4d307d3c107648b08535"
+    },
+    "alternate.safetensors": {
+      "bytes": 1136552,
+      "sha256": "d191163a847b80612be0e02684f17c7a320a7a31691ddbf7739662e361fde811"
+    }
+  },
+  "initial_test": {
+    "attempted": 500,
+    "eligible": 500,
+    "correct": 369,
+    "execution_accuracy": 0.738,
+    "valid": 500,
+    "valid_rate": 1.0,
+    "mean_ms": 1.61996,
+    "wall_seconds": 0.981,
+    "errors": {
+      "result_mismatch": 120,
+      "correct": 369,
+      "incorrect_empty_result": 11
+    }
+  },
+  "independent_final_test": {
+    "attempted": 500,
+    "eligible": 500,
+    "correct": 368,
+    "execution_accuracy": 0.736,
+    "valid": 500,
+    "valid_rate": 1.0,
+    "mean_ms": 1.474336,
+    "wall_seconds": 0.895,
+    "errors": {
+      "result_mismatch": 123,
+      "correct": 368,
+      "incorrect_empty_result": 9
+    },
+    "wilson_95": [
+      0.6956691427152003,
+      0.7727321685869472
+    ]
+  },
+  "license": "Apache-2.0 (base encoder); project code MIT",
+  "warning": "Custom structured model checkpoint, not a standalone Transformers or PEFT adapter; load through schematune.structured.load_model."
+}
