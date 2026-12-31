@@ -12,3 +12,15 @@
 - Model weights and raw dataset are not embedded. Public artifact adapters, if present, include only learned LoRA deltas. The base model's original license and WikiSQL's license apply separately.
 
 Reproducibility: use the provided data hash, exact model revision, method settings, recorded IDs, and run results. Report all runs, including failures. No model claims are based on synthetic metrics.
+
+## Measured paired test results
+
+All three inference variants evaluated the same 12 distinct held-out WikiSQL tables. All reference SQL executed successfully.
+
+| Method | Execution correct | Valid SQL | Mean latency |
+|---|---:|---:|---:|
+| Zero-shot pretrained | 0/12 | 0/12 | 26.54 s |
+| Fine-tuned LoRA | 0/12 | 0/12 | 29.46 s |
+| Two-example few-shot pretrained | 1/12 | 7/12 | 35.99 s |
+
+These are small pilot measurements, not an official leaderboard score. The training loss decreased without an observed execution-accuracy improvement for the fine-tuned model. The few-shot prompt uses two fixed synthetic examples and does not access gold test labels. Inspect the [raw paired metrics](qwen-comparison.json) and the [zero-shot](qwen-zero.json), [trained](qwen-tuned.json), and [few-shot](qwen-fewshot.json) case logs.

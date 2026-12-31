@@ -95,6 +95,50 @@
           "invalid_or_unsafe_sql": 12
         }
       }
+    },
+    {
+      "file": "evaluation/qwen-fewshot.json",
+      "signature": {
+        "split": "test",
+        "seed": 123,
+        "ids": [
+          "test:11850",
+          "test:13518",
+          "test:10429",
+          "test:12208",
+          "test:7448",
+          "test:15406",
+          "test:8363",
+          "test:5879",
+          "test:1890",
+          "test:9540",
+          "test:628",
+          "test:15485"
+        ],
+        "model": "Qwen/Qwen2.5-0.5B-Instruct",
+        "adapter": null,
+        "few_shot": true,
+        "max_new_tokens": 56,
+        "dtype": "float32"
+      },
+      "metrics": {
+        "attempted": 12,
+        "eligible": 12,
+        "gold_errors": 0,
+        "execution_correct": 1,
+        "execution_accuracy": 0.08333333333333333,
+        "strict_sql_match": 0.0,
+        "valid_sql_rate": 0.5833333333333334,
+        "nonempty_gold_correct": 1,
+        "mean_generation_ms": 35986.34,
+        "mean_generated_tokens": 34.42,
+        "error_categories": {
+          "incorrect_empty_result": 5,
+          "result_mismatch": 1,
+          "invalid_or_unsafe_sql": 5,
+          "correct": 1
+        }
+      }
     }
   ]
 }
