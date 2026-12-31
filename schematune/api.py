@@ -1,6 +1,7 @@
 """Local-first, bounded inference API; no remote DB credentials or arbitrary connections."""
 from __future__ import annotations
-import os, threading
+import os, threading, time, json
+from pathlib import Path
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel,Field,field_validator
 from .data import Example
@@ -26,12 +27,18 @@ class Request(BaseModel):
         return v
 @app.get("/health")
 def health():
-    return {"status":"ok","model_loaded":_engine is not None,"model":os.getenv("SCHEMATUNE_MODEL",MODEL_ID)}
+    return {"status":"ok","model_loaded":_engine is not None,"engine":os.getenv("SCHEMATUNE_ENGINE","generative"),"model":os.getenv("SCHEMATUNE_MODEL", MODEL_ID if os.getenv("SCHEMATUNE_ENGINE","generative")!="structured" else "google/bert_uncased_L-2_H-128_A-2")}
 def get_engine():
     global _engine
     if _engine is None:
         init(42,int(os.environ.get("SCHEMATUNE_THREADS","4")))
-        _engine=load(os.getenv("SCHEMATUNE_MODEL",MODEL_ID),os.getenv("SCHEMATUNE_ADAPTER") or None,os.getenv("SCHEMATUNE_DEVICE","cpu"))
+        if os.getenv("SCHEMATUNE_ENGINE","generative")=="structured":
+            from .structured import load_model,BASE
+            weights=os.environ.get("SCHEMATUNE_STRUCTURED_WEIGHTS")
+            if not weights:raise RuntimeError("Set SCHEMATUNE_STRUCTURED_WEIGHTS to a trained checkpoint")
+            _engine=load_model(os.getenv("SCHEMATUNE_MODEL",BASE),weights,os.getenv("SCHEMATUNE_STRUCTURED_MODE","last"),os.getenv("SCHEMATUNE_QUANTIZE")=="int8")
+        else:
+            _engine=load(os.getenv("SCHEMATUNE_MODEL",MODEL_ID),os.getenv("SCHEMATUNE_ADAPTER") or None,os.getenv("SCHEMATUNE_DEVICE","cpu"))
     return _engine
 @app.post("/translate")
 def translate(req:Request):
@@ -42,7 +49,19 @@ def translate(req:Request):
     ex=Example("interactive","local","input",req.question,req.headers,req.types,"")
     with _lock:
         lm,tok=get_engine()
-        sql,ms,nt=generate(lm,tok,ex,os.getenv("SCHEMATUNE_DEVICE","cpu"),80)
+        if os.getenv("SCHEMATUNE_ENGINE","generative")=="structured":
+            from .structured import predict
+            if req.rows is None:raise HTTPException(422,"Structured inference requires table rows for value linking")
+            threshold=os.getenv("SCHEMATUNE_THRESHOLD")
+            if threshold is None and os.environ.get("SCHEMATUNE_STRUCTURED_WEIGHTS"):
+                manifest=Path(os.environ["SCHEMATUNE_STRUCTURED_WEIGHTS"]).parent/"manifest.json"
+                if manifest.is_file():
+                    threshold=json.loads(manifest.read_text()).get("threshold")
+            start=time.perf_counter()
+            sql=predict(lm,tok,req.question,req.headers,req.types,req.rows,None if threshold is None or threshold=="" else float(threshold))
+            ms=round((time.perf_counter()-start)*1000,2);nt=None
+        else:
+            sql,ms,nt=generate(lm,tok,ex,os.getenv("SCHEMATUNE_DEVICE","cpu"),80)
     sql=clean_prediction(sql); result={"sql":sql,"latency_ms":ms,"generated_tokens":nt,"schema_mapping":{f"c{i}":v for i,v in enumerate(req.headers)}}
     if req.rows is not None:
         c=isolated(req.types,req.rows)
