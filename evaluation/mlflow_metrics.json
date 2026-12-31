@@ -1,0 +1,434 @@
+{
+  "step_seconds": [
+    {
+      "timestamp_ms": 1798708740863,
+      "value": 46.663,
+      "step": 1
+    },
+    {
+      "timestamp_ms": 1798708760557,
+      "value": 19.681,
+      "step": 2
+    },
+    {
+      "timestamp_ms": 1798708773200,
+      "value": 12.636,
+      "step": 3
+    },
+    {
+      "timestamp_ms": 1798708849020,
+      "value": 32.228,
+      "step": 4
+    },
+    {
+      "timestamp_ms": 1798708872861,
+      "value": 23.7,
+      "step": 5
+    },
+    {
+      "timestamp_ms": 1798708891302,
+      "value": 18.432,
+      "step": 6
+    },
+    {
+      "timestamp_ms": 1798708904240,
+      "value": 12.929,
+      "step": 7
+    },
+    {
+      "timestamp_ms": 1798708931766,
+      "value": 15.008,
+      "step": 8
+    },
+    {
+      "timestamp_ms": 1798708950145,
+      "value": 18.33,
+      "step": 9
+    },
+    {
+      "timestamp_ms": 1798708960710,
+      "value": 10.557,
+      "step": 10
+    },
+    {
+      "timestamp_ms": 1798708966229,
+      "value": 5.508,
+      "step": 11
+    },
+    {
+      "timestamp_ms": 1798709038039,
+      "value": 60.857,
+      "step": 12
+    },
+    {
+      "timestamp_ms": 1798709044893,
+      "value": 6.829,
+      "step": 13
+    },
+    {
+      "timestamp_ms": 1798709126644,
+      "value": 81.742,
+      "step": 14
+    },
+    {
+      "timestamp_ms": 1798709221651,
+      "value": 94.995,
+      "step": 15
+    },
+    {
+      "timestamp_ms": 1798709278577,
+      "value": 32.792,
+      "step": 16
+    }
+  ],
+  "peak_rss_mb": [
+    {
+      "timestamp_ms": 1798708740866,
+      "value": 3276.92,
+      "step": 1
+    },
+    {
+      "timestamp_ms": 1798708760558,
+      "value": 3276.92,
+      "step": 2
+    },
+    {
+      "timestamp_ms": 1798708773201,
+      "value": 3276.92,
+      "step": 3
+    },
+    {
+      "timestamp_ms": 1798708849021,
+      "value": 3276.92,
+      "step": 4
+    },
+    {
+      "timestamp_ms": 1798708872862,
+      "value": 3276.92,
+      "step": 5
+    },
+    {
+      "timestamp_ms": 1798708891303,
+      "value": 3276.92,
+      "step": 6
+    },
+    {
+      "timestamp_ms": 1798708904241,
+      "value": 3276.92,
+      "step": 7
+    },
+    {
+      "timestamp_ms": 1798708931767,
+      "value": 3276.92,
+      "step": 8
+    },
+    {
+      "timestamp_ms": 1798708950147,
+      "value": 3276.92,
+      "step": 9
+    },
+    {
+      "timestamp_ms": 1798708960711,
+      "value": 3276.92,
+      "step": 10
+    },
+    {
+      "timestamp_ms": 1798708966230,
+      "value": 3276.92,
+      "step": 11
+    },
+    {
+      "timestamp_ms": 1798709038042,
+      "value": 3276.92,
+      "step": 12
+    },
+    {
+      "timestamp_ms": 1798709044894,
+      "value": 3276.92,
+      "step": 13
+    },
+    {
+      "timestamp_ms": 1798709126644,
+      "value": 3276.92,
+      "step": 14
+    },
+    {
+      "timestamp_ms": 1798709221652,
+      "value": 3276.92,
+      "step": 15
+    },
+    {
+      "timestamp_ms": 1798709278586,
+      "value": 3276.92,
+      "step": 16
+    }
+  ],
+  "grad_norm": [
+    {
+      "timestamp_ms": 1798708740860,
+      "value": 0.6732848882675171,
+      "step": 1
+    },
+    {
+      "timestamp_ms": 1798708760556,
+      "value": 1.068761944770813,
+      "step": 2
+    },
+    {
+      "timestamp_ms": 1798708773199,
+      "value": 0.9270555973052979,
+      "step": 3
+    },
+    {
+      "timestamp_ms": 1798708849019,
+      "value": 0.9452218413352966,
+      "step": 4
+    },
+    {
+      "timestamp_ms": 1798708872861,
+      "value": 0.89077228307724,
+      "step": 5
+    },
+    {
+      "timestamp_ms": 1798708891301,
+      "value": 1.485853672027588,
+      "step": 6
+    },
+    {
+      "timestamp_ms": 1798708904239,
+      "value": 1.7830902338027954,
+      "step": 7
+    },
+    {
+      "timestamp_ms": 1798708931762,
+      "value": 2.0641298294067383,
+      "step": 8
+    },
+    {
+      "timestamp_ms": 1798708950142,
+      "value": 1.6830334663391113,
+      "step": 9
+    },
+    {
+      "timestamp_ms": 1798708960709,
+      "value": 1.8998239040374756,
+      "step": 10
+    },
+    {
+      "timestamp_ms": 1798708966227,
+      "value": 1.6185678243637085,
+      "step": 11
+    },
+    {
+      "timestamp_ms": 1798709038036,
+      "value": 1.2103248834609985,
+      "step": 12
+    },
+    {
+      "timestamp_ms": 1798709044892,
+      "value": 1.5951412916183472,
+      "step": 13
+    },
+    {
+      "timestamp_ms": 1798709126643,
+      "value": 1.0355169773101807,
+      "step": 14
+    },
+    {
+      "timestamp_ms": 1798709221648,
+      "value": 1.3718217611312866,
+      "step": 15
+    },
+    {
+      "timestamp_ms": 1798709278543,
+      "value": 1.1487411260604858,
+      "step": 16
+    }
+  ],
+  "train_loss": [
+    {
+      "timestamp_ms": 1798708740850,
+      "value": 1.156175,
+      "step": 1
+    },
+    {
+      "timestamp_ms": 1798708760552,
+      "value": 1.59476,
+      "step": 2
+    },
+    {
+      "timestamp_ms": 1798708773196,
+      "value": 1.150871,
+      "step": 3
+    },
+    {
+      "timestamp_ms": 1798708849014,
+      "value": 1.265231,
+      "step": 4
+    },
+    {
+      "timestamp_ms": 1798708872858,
+      "value": 0.992001,
+      "step": 5
+    },
+    {
+      "timestamp_ms": 1798708891299,
+      "value": 1.443621,
+      "step": 6
+    },
+    {
+      "timestamp_ms": 1798708904236,
+      "value": 1.261242,
+      "step": 7
+    },
+    {
+      "timestamp_ms": 1798708931758,
+      "value": 0.854223,
+      "step": 8
+    },
+    {
+      "timestamp_ms": 1798708950136,
+      "value": 0.659513,
+      "step": 9
+    },
+    {
+      "timestamp_ms": 1798708960706,
+      "value": 1.140492,
+      "step": 10
+    },
+    {
+      "timestamp_ms": 1798708966225,
+      "value": 1.108811,
+      "step": 11
+    },
+    {
+      "timestamp_ms": 1798709038032,
+      "value": 0.573856,
+      "step": 12
+    },
+    {
+      "timestamp_ms": 1798709044889,
+      "value": 0.831706,
+      "step": 13
+    },
+    {
+      "timestamp_ms": 1798709126638,
+      "value": 0.438964,
+      "step": 14
+    },
+    {
+      "timestamp_ms": 1798709221645,
+      "value": 0.502466,
+      "step": 15
+    },
+    {
+      "timestamp_ms": 1798709278534,
+      "value": 0.605558,
+      "step": 16
+    }
+  ],
+  "dev_loss": [
+    {
+      "timestamp_ms": 1798708849025,
+      "value": 1.051498,
+      "step": 4
+    },
+    {
+      "timestamp_ms": 1798708931769,
+      "value": 0.678059,
+      "step": 8
+    },
+    {
+      "timestamp_ms": 1798709038043,
+      "value": 0.532097,
+      "step": 12
+    },
+    {
+      "timestamp_ms": 1798709278599,
+      "value": 0.507976,
+      "step": 16
+    }
+  ],
+  "lr": [
+    {
+      "timestamp_ms": 1798708740855,
+      "value": 0.0005,
+      "step": 1
+    },
+    {
+      "timestamp_ms": 1798708760554,
+      "value": 0.001,
+      "step": 2
+    },
+    {
+      "timestamp_ms": 1798708773198,
+      "value": 0.0009874639560909118,
+      "step": 3
+    },
+    {
+      "timestamp_ms": 1798708849015,
+      "value": 0.0009504844339512095,
+      "step": 4
+    },
+    {
+      "timestamp_ms": 1798708872860,
+      "value": 0.000890915741234015,
+      "step": 5
+    },
+    {
+      "timestamp_ms": 1798708891300,
+      "value": 0.0008117449009293668,
+      "step": 6
+    },
+    {
+      "timestamp_ms": 1798708904238,
+      "value": 0.0007169418695587791,
+      "step": 7
+    },
+    {
+      "timestamp_ms": 1798708931761,
+      "value": 0.0006112604669781572,
+      "step": 8
+    },
+    {
+      "timestamp_ms": 1798708950139,
+      "value": 0.0005,
+      "step": 9
+    },
+    {
+      "timestamp_ms": 1798708960708,
+      "value": 0.00038873953302184284,
+      "step": 10
+    },
+    {
+      "timestamp_ms": 1798708966227,
+      "value": 0.00028305813044122096,
+      "step": 11
+    },
+    {
+      "timestamp_ms": 1798709038033,
+      "value": 0.00018825509907063325,
+      "step": 12
+    },
+    {
+      "timestamp_ms": 1798709044891,
+      "value": 0.0001090842587659851,
+      "step": 13
+    },
+    {
+      "timestamp_ms": 1798709126640,
+      "value": 4.9515566048790485e-05,
+      "step": 14
+    },
+    {
+      "timestamp_ms": 1798709221647,
+      "value": 1.2536043909088191e-05,
+      "step": 15
+    },
+    {
+      "timestamp_ms": 1798709278541,
+      "value": 0.0,
+      "step": 16
+    }
+  ]
+}

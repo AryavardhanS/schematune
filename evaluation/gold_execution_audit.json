@@ -1,0 +1,20 @@
+{
+  "train": {
+    "attempted": 64,
+    "executed": 64,
+    "empty_gold": 0,
+    "failures": []
+  },
+  "dev": {
+    "attempted": 64,
+    "executed": 64,
+    "empty_gold": 0,
+    "failures": []
+  },
+  "test": {
+    "attempted": 64,
+    "executed": 64,
+    "empty_gold": 0,
+    "failures": []
+  }
+}

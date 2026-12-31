@@ -1,0 +1,100 @@
+{
+  "sample_ids": [
+    "test:11850",
+    "test:13518",
+    "test:10429",
+    "test:12208",
+    "test:7448",
+    "test:15406",
+    "test:8363",
+    "test:5879",
+    "test:1890",
+    "test:9540",
+    "test:628",
+    "test:15485"
+  ],
+  "runs": [
+    {
+      "file": "evaluation/qwen-zero.json",
+      "signature": {
+        "split": "test",
+        "seed": 123,
+        "ids": [
+          "test:11850",
+          "test:13518",
+          "test:10429",
+          "test:12208",
+          "test:7448",
+          "test:15406",
+          "test:8363",
+          "test:5879",
+          "test:1890",
+          "test:9540",
+          "test:628",
+          "test:15485"
+        ],
+        "model": "Qwen/Qwen2.5-0.5B-Instruct",
+        "adapter": null,
+        "few_shot": false,
+        "max_new_tokens": 56,
+        "dtype": "float32"
+      },
+      "metrics": {
+        "attempted": 12,
+        "eligible": 12,
+        "gold_errors": 0,
+        "execution_correct": 0,
+        "execution_accuracy": 0.0,
+        "strict_sql_match": 0.0,
+        "valid_sql_rate": 0.0,
+        "nonempty_gold_correct": 0,
+        "mean_generation_ms": 26544.25,
+        "mean_generated_tokens": 31.17,
+        "error_categories": {
+          "invalid_or_unsafe_sql": 12
+        }
+      }
+    },
+    {
+      "file": "evaluation/qwen-tuned.json",
+      "signature": {
+        "split": "test",
+        "seed": 123,
+        "ids": [
+          "test:11850",
+          "test:13518",
+          "test:10429",
+          "test:12208",
+          "test:7448",
+          "test:15406",
+          "test:8363",
+          "test:5879",
+          "test:1890",
+          "test:9540",
+          "test:628",
+          "test:15485"
+        ],
+        "model": "Qwen/Qwen2.5-0.5B-Instruct",
+        "adapter": "artifacts",
+        "few_shot": false,
+        "max_new_tokens": 56,
+        "dtype": "float32"
+      },
+      "metrics": {
+        "attempted": 12,
+        "eligible": 12,
+        "gold_errors": 0,
+        "execution_correct": 0,
+        "execution_accuracy": 0.0,
+        "strict_sql_match": 0.0,
+        "valid_sql_rate": 0.0,
+        "nonempty_gold_correct": 0,
+        "mean_generation_ms": 29464.87,
+        "mean_generated_tokens": 28.67,
+        "error_categories": {
+          "invalid_or_unsafe_sql": 12
+        }
+      }
+    }
+  ]
+}

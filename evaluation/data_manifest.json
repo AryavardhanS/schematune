@@ -1,0 +1,26 @@
+{
+  "source": "https://raw.githubusercontent.com/salesforce/WikiSQL/master/data.tar.bz2",
+  "archive_sha256": "755c728ab188e364575705c8641f3fafd86fb089cb8b08e8c03f01832aae0881",
+  "splits": {
+    "train": {
+      "rows": 56355,
+      "tables": 17984,
+      "questions_file_sha256": "b52247eab1ea56bd5d181b54814449495740df52492193f36926bdc2ee822488"
+    },
+    "dev": {
+      "rows": 8421,
+      "tables": 2630,
+      "questions_file_sha256": "61a857df71dc3c72185d57b3ea9b6df906e8a55fa78daa590edb87fc42871b7c"
+    },
+    "test": {
+      "rows": 15878,
+      "tables": 5069,
+      "questions_file_sha256": "c63d294367a0931ba4cfdd1c5baaa2d73d4cc6d9ca57372e492a2b86d7f2d7d7"
+    }
+  },
+  "table_id_overlap": {
+    "train_dev": 0,
+    "train_test": 0,
+    "dev_test": 0
+  }
+}

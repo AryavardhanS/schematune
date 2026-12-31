@@ -1,0 +1,334 @@
+[
+  {
+    "name": "smol-r4",
+    "run": {
+      "config": {
+        "data": "data/wikisql",
+        "output": "runs/compact/smol-r4",
+        "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+        "rank": 4,
+        "lr": 0.001,
+        "alpha": 8,
+        "dropout": 0.0,
+        "last_layers": 4,
+        "target_modules": [
+          "q_proj",
+          "v_proj"
+        ],
+        "train_n": 8,
+        "dev_n": 2,
+        "steps": 2,
+        "accumulation": 2,
+        "batch_size": 2,
+        "max_len": 256,
+        "seed": 42,
+        "threads": 3,
+        "device": "cpu",
+        "dtype": "float32",
+        "weight_decay": 0.01,
+        "warmup": 0.1,
+        "mode": "lora",
+        "tracking": true,
+        "checkpoint_every": 2
+      },
+      "base_model": "../.schematune-runtime/models/smollm",
+      "official_model_revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+      "base_params": 134515008,
+      "parameters_with_adapters": 134545728,
+      "trainable_parameters": 30720,
+      "trainable_percent": 0.022832386027150563,
+      "train_ids": [
+        "train:35132",
+        "train:25030",
+        "train:49176",
+        "train:30321",
+        "train:49282",
+        "train:53153",
+        "train:13484",
+        "train:26948"
+      ],
+      "dev_ids": [
+        "dev:398",
+        "dev:3617"
+      ],
+      "skipped_train": 0,
+      "skipped_dev": 0,
+      "initial_dev_loss": 1.9395883455872536,
+      "history": [
+        {
+          "step": 1,
+          "train_loss": 1.347567,
+          "lr": 0.0005,
+          "grad_norm": 0.07108882814645767,
+          "step_seconds": 32.708,
+          "peak_rss_mb": 1190.67
+        },
+        {
+          "step": 2,
+          "train_loss": 1.733167,
+          "lr": 0.0,
+          "grad_norm": 0.09784859418869019,
+          "step_seconds": 17.838,
+          "peak_rss_mb": 1190.67,
+          "dev_loss": 1.931348
+        }
+      ],
+      "tracking_warnings": [],
+      "completed_steps": 2,
+      "supervised_tokens_seen": 216,
+      "examples_seen": 8,
+      "wall_seconds": 68.411,
+      "peak_rss_mb": 1190.67,
+      "complete": true
+    }
+  },
+  {
+    "name": "smol-r8",
+    "run": {
+      "config": {
+        "data": "data/wikisql",
+        "output": "runs/compact/smol-r8",
+        "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+        "rank": 8,
+        "lr": 0.001,
+        "alpha": 16,
+        "dropout": 0.0,
+        "last_layers": 4,
+        "target_modules": [
+          "q_proj",
+          "v_proj"
+        ],
+        "train_n": 8,
+        "dev_n": 2,
+        "steps": 2,
+        "accumulation": 2,
+        "batch_size": 2,
+        "max_len": 256,
+        "seed": 42,
+        "threads": 3,
+        "device": "cpu",
+        "dtype": "float32",
+        "weight_decay": 0.01,
+        "warmup": 0.1,
+        "mode": "lora",
+        "tracking": true,
+        "checkpoint_every": 2
+      },
+      "base_model": "../.schematune-runtime/models/smollm",
+      "official_model_revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+      "base_params": 134515008,
+      "parameters_with_adapters": 134576448,
+      "trainable_parameters": 61440,
+      "trainable_percent": 0.045654348077309934,
+      "train_ids": [
+        "train:35132",
+        "train:25030",
+        "train:49176",
+        "train:30321",
+        "train:49282",
+        "train:53153",
+        "train:13484",
+        "train:26948"
+      ],
+      "dev_ids": [
+        "dev:398",
+        "dev:3617"
+      ],
+      "skipped_train": 0,
+      "skipped_dev": 0,
+      "initial_dev_loss": 1.9395883455872536,
+      "history": [
+        {
+          "step": 1,
+          "train_loss": 1.347567,
+          "lr": 0.0005,
+          "grad_norm": 0.09563114494085312,
+          "step_seconds": 51.508,
+          "peak_rss_mb": 1190.39
+        },
+        {
+          "step": 2,
+          "train_loss": 1.729944,
+          "lr": 0.0,
+          "grad_norm": 0.13196787238121033,
+          "step_seconds": 21.23,
+          "peak_rss_mb": 1190.39,
+          "dev_loss": 1.923406
+        }
+      ],
+      "tracking_warnings": [],
+      "completed_steps": 2,
+      "supervised_tokens_seen": 216,
+      "examples_seen": 8,
+      "wall_seconds": 107.018,
+      "peak_rss_mb": 1190.39,
+      "complete": true
+    }
+  },
+  {
+    "name": "smol-r8-low-lr",
+    "run": {
+      "config": {
+        "data": "data/wikisql",
+        "output": "runs/compact/smol-r8-low-lr",
+        "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+        "rank": 8,
+        "lr": 0.0003,
+        "alpha": 16,
+        "dropout": 0.0,
+        "last_layers": 4,
+        "target_modules": [
+          "q_proj",
+          "v_proj"
+        ],
+        "train_n": 8,
+        "dev_n": 2,
+        "steps": 2,
+        "accumulation": 2,
+        "batch_size": 2,
+        "max_len": 256,
+        "seed": 42,
+        "threads": 3,
+        "device": "cpu",
+        "dtype": "float32",
+        "weight_decay": 0.01,
+        "warmup": 0.1,
+        "mode": "lora",
+        "tracking": true,
+        "checkpoint_every": 2
+      },
+      "base_model": "../.schematune-runtime/models/smollm",
+      "official_model_revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+      "base_params": 134515008,
+      "parameters_with_adapters": 134576448,
+      "trainable_parameters": 61440,
+      "trainable_percent": 0.045654348077309934,
+      "train_ids": [
+        "train:35132",
+        "train:25030",
+        "train:49176",
+        "train:30321",
+        "train:49282",
+        "train:53153",
+        "train:13484",
+        "train:26948"
+      ],
+      "dev_ids": [
+        "dev:398",
+        "dev:3617"
+      ],
+      "skipped_train": 0,
+      "skipped_dev": 0,
+      "initial_dev_loss": 1.9395883455872536,
+      "history": [
+        {
+          "step": 1,
+          "train_loss": 1.347567,
+          "lr": 0.00015,
+          "grad_norm": 0.09563114494085312,
+          "step_seconds": 11.294,
+          "peak_rss_mb": 1190.3
+        },
+        {
+          "step": 2,
+          "train_loss": 1.734994,
+          "lr": 0.0,
+          "grad_norm": 0.12887300550937653,
+          "step_seconds": 9.818,
+          "peak_rss_mb": 1190.3,
+          "dev_loss": 1.935024
+        }
+      ],
+      "tracking_warnings": [],
+      "completed_steps": 2,
+      "supervised_tokens_seen": 216,
+      "examples_seen": 8,
+      "wall_seconds": 64.007,
+      "peak_rss_mb": 1190.3,
+      "complete": true
+    }
+  },
+  {
+    "name": "smol-full",
+    "run": {
+      "config": {
+        "data": "data/wikisql",
+        "output": "runs/compact/smol-full",
+        "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+        "rank": 8,
+        "lr": 0.0001,
+        "alpha": 16,
+        "dropout": 0.0,
+        "last_layers": 4,
+        "target_modules": [
+          "q_proj",
+          "v_proj"
+        ],
+        "train_n": 8,
+        "dev_n": 2,
+        "steps": 2,
+        "accumulation": 2,
+        "batch_size": 2,
+        "max_len": 256,
+        "seed": 42,
+        "threads": 3,
+        "device": "cpu",
+        "dtype": "float32",
+        "weight_decay": 0.01,
+        "warmup": 0.1,
+        "mode": "full",
+        "tracking": true,
+        "checkpoint_every": 2
+      },
+      "base_model": "../.schematune-runtime/models/smollm",
+      "official_model_revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+      "base_params": 134515008,
+      "parameters_with_adapters": 134515008,
+      "trainable_parameters": 134515008,
+      "trainable_percent": 100.0,
+      "train_ids": [
+        "train:35132",
+        "train:25030",
+        "train:49176",
+        "train:30321",
+        "train:49282",
+        "train:53153",
+        "train:13484",
+        "train:26948"
+      ],
+      "dev_ids": [
+        "dev:398",
+        "dev:3617"
+      ],
+      "skipped_train": 0,
+      "skipped_dev": 0,
+      "initial_dev_loss": 1.9395883455872536,
+      "history": [
+        {
+          "step": 1,
+          "train_loss": 1.347567,
+          "lr": 5e-05,
+          "grad_norm": 11.461469650268555,
+          "step_seconds": 61.582,
+          "peak_rss_mb": 2912.79
+        },
+        {
+          "step": 2,
+          "train_loss": 1.092081,
+          "lr": 0.0,
+          "grad_norm": 9.816633224487305,
+          "step_seconds": 17.24,
+          "peak_rss_mb": 3514.9,
+          "dev_loss": 0.729867
+        }
+      ],
+      "tracking_warnings": [],
+      "completed_steps": 2,
+      "supervised_tokens_seen": 216,
+      "examples_seen": 8,
+      "wall_seconds": 105.439,
+      "peak_rss_mb": 3514.9,
+      "complete": true
+    }
+  }
+]
