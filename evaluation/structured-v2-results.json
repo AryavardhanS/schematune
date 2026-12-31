@@ -1,0 +1,432 @@
+{
+  "initial": {
+    "config": {
+      "train_n": 5000,
+      "dev_n": 250,
+      "test_n": 500,
+      "seed": 2027,
+      "threads": 6,
+      "batch": 48,
+      "epochs": 3,
+      "modes": "frozen,last",
+      "lr": 0.001
+    },
+    "base": "google/bert_uncased_L-2_H-128_A-2",
+    "revision": "30b0a37ccaaa32f332884b96992754e246e48c5f",
+    "heuristic": {
+      "attempted": 500,
+      "eligible": 500,
+      "correct": 338,
+      "execution_accuracy": 0.676,
+      "valid": 500,
+      "valid_rate": 1.0,
+      "mean_ms": 0.020888,
+      "wall_seconds": 0.201,
+      "errors": {
+        "result_mismatch": 131,
+        "correct": 338,
+        "incorrect_empty_result": 31
+      }
+    },
+    "trials": {
+      "frozen": {
+        "trainable": 85104,
+        "total": 4454512,
+        "train_seconds": 40.189,
+        "history": [
+          {
+            "epoch": 1,
+            "train_loss": 3.6166641231536865,
+            "dev": {
+              "attempted": 250,
+              "eligible": 250,
+              "correct": 149,
+              "execution_accuracy": 0.596,
+              "valid": 250,
+              "valid_rate": 1.0,
+              "mean_ms": 1.30948,
+              "wall_seconds": 0.43,
+              "errors": {
+                "correct": 149,
+                "result_mismatch": 78,
+                "incorrect_empty_result": 23
+              }
+            }
+          },
+          {
+            "epoch": 2,
+            "train_loss": 2.430134568405151,
+            "dev": {
+              "attempted": 250,
+              "eligible": 250,
+              "correct": 171,
+              "execution_accuracy": 0.684,
+              "valid": 250,
+              "valid_rate": 1.0,
+              "mean_ms": 4.524640000000001,
+              "wall_seconds": 1.255,
+              "errors": {
+                "correct": 171,
+                "result_mismatch": 65,
+                "incorrect_empty_result": 14
+              }
+            }
+          },
+          {
+            "epoch": 3,
+            "train_loss": 2.117416584968567,
+            "dev": {
+              "attempted": 250,
+              "eligible": 250,
+              "correct": 180,
+              "execution_accuracy": 0.72,
+              "valid": 250,
+              "valid_rate": 1.0,
+              "mean_ms": 3.188424,
+              "wall_seconds": 0.889,
+              "errors": {
+                "correct": 180,
+                "result_mismatch": 55,
+                "incorrect_empty_result": 15
+              }
+            }
+          }
+        ],
+        "dev_threshold_sweep": [
+          [
+            null,
+            0.72
+          ],
+          [
+            0.35,
+            0.712
+          ],
+          [
+            0.5,
+            0.704
+          ],
+          [
+            0.65,
+            0.68
+          ]
+        ],
+        "chosen_threshold": null,
+        "test": {
+          "attempted": 500,
+          "eligible": 500,
+          "correct": 329,
+          "execution_accuracy": 0.658,
+          "valid": 500,
+          "valid_rate": 1.0,
+          "mean_ms": 3.7282640000000002,
+          "wall_seconds": 2.098,
+          "errors": {
+            "result_mismatch": 144,
+            "correct": 329,
+            "incorrect_empty_result": 27
+          }
+        }
+      },
+      "last": {
+        "trainable": 283376,
+        "total": 4454512,
+        "train_seconds": 44.445,
+        "history": [
+          {
+            "epoch": 1,
+            "train_loss": 3.416229196548462,
+            "dev": {
+              "attempted": 250,
+              "eligible": 250,
+              "correct": 160,
+              "execution_accuracy": 0.64,
+              "valid": 250,
+              "valid_rate": 1.0,
+              "mean_ms": 0.849576,
+              "wall_seconds": 0.283,
+              "errors": {
+                "correct": 160,
+                "incorrect_empty_result": 14,
+                "result_mismatch": 76
+              }
+            }
+          },
+          {
+            "epoch": 2,
+            "train_loss": 2.1029372707366942,
+            "dev": {
+              "attempted": 250,
+              "eligible": 250,
+              "correct": 187,
+              "execution_accuracy": 0.748,
+              "valid": 250,
+              "valid_rate": 1.0,
+              "mean_ms": 0.643904,
+              "wall_seconds": 0.232,
+              "errors": {
+                "correct": 187,
+                "incorrect_empty_result": 12,
+                "result_mismatch": 51
+              }
+            }
+          },
+          {
+            "epoch": 3,
+            "train_loss": 1.7988301128387452,
+            "dev": {
+              "attempted": 250,
+              "eligible": 250,
+              "correct": 192,
+              "execution_accuracy": 0.768,
+              "valid": 250,
+              "valid_rate": 1.0,
+              "mean_ms": 3.029464,
+              "wall_seconds": 0.908,
+              "errors": {
+                "correct": 192,
+                "incorrect_empty_result": 8,
+                "result_mismatch": 50
+              }
+            }
+          }
+        ],
+        "dev_threshold_sweep": [
+          [
+            null,
+            0.768
+          ],
+          [
+            0.35,
+            0.764
+          ],
+          [
+            0.5,
+            0.764
+          ],
+          [
+            0.65,
+            0.752
+          ]
+        ],
+        "chosen_threshold": null,
+        "test": {
+          "attempted": 500,
+          "eligible": 500,
+          "correct": 369,
+          "execution_accuracy": 0.738,
+          "valid": 500,
+          "valid_rate": 1.0,
+          "mean_ms": 1.61996,
+          "wall_seconds": 0.981,
+          "errors": {
+            "result_mismatch": 120,
+            "correct": 369,
+            "incorrect_empty_result": 11
+          }
+        }
+      }
+    }
+  },
+  "independent_holdout": {
+    "note": "Alternate 5-epoch run stopped at 2 completed epochs due CPU compute budget. Initial and alternate differ in LR and epochs; not a controlled LR-only ablation. No alternate test performance used to select the checkpoint.",
+    "base": "google/bert_uncased_L-2_H-128_A-2",
+    "revision": "30b0a37ccaaa32f332884b96992754e246e48c5f",
+    "train_n": 5000,
+    "dev_n": 250,
+    "alternate_completed_epochs": 2,
+    "alternate_history": [
+      {
+        "epoch": 1,
+        "train_loss": 3.8626706665039063,
+        "dev_accuracy": 0.56
+      },
+      {
+        "epoch": 2,
+        "train_loss": 2.56594187335968,
+        "dev_accuracy": 0.704
+      }
+    ],
+    "trials": {
+      "initial-3epochs": {
+        "lr": 0.001,
+        "epochs": 3,
+        "dev_accuracy": 0.768,
+        "threshold": null,
+        "threshold_sweep": [
+          [
+            null,
+            0.768
+          ],
+          [
+            0.35,
+            0.764
+          ],
+          [
+            0.5,
+            0.764
+          ],
+          [
+            0.65,
+            0.752
+          ]
+        ]
+      },
+      "alternate-2epochs": {
+        "lr": 0.0005,
+        "epochs": 2,
+        "dev_accuracy": 0.708,
+        "threshold": 0.35,
+        "threshold_sweep": [
+          [
+            null,
+            0.704
+          ],
+          [
+            0.35,
+            0.708
+          ],
+          [
+            0.5,
+            0.704
+          ],
+          [
+            0.65,
+            0.672
+          ]
+        ]
+      }
+    },
+    "selected": {
+      "attempted": 500,
+      "eligible": 500,
+      "correct": 368,
+      "execution_accuracy": 0.736,
+      "valid": 500,
+      "valid_rate": 1.0,
+      "mean_ms": 1.474336,
+      "wall_seconds": 0.895,
+      "errors": {
+        "result_mismatch": 123,
+        "correct": 368,
+        "incorrect_empty_result": 9
+      },
+      "wilson_95": [
+        0.6956691427152003,
+        0.7727321685869472
+      ]
+    },
+    "selected_threshold": null,
+    "heuristic": {
+      "attempted": 500,
+      "eligible": 500,
+      "correct": 342,
+      "execution_accuracy": 0.684,
+      "valid": 500,
+      "valid_rate": 1.0,
+      "mean_ms": 0.019912,
+      "wall_seconds": 0.2,
+      "errors": {
+        "correct": 342,
+        "result_mismatch": 135,
+        "incorrect_empty_result": 23
+      },
+      "wilson_95": [
+        0.6419778708300582,
+        0.7232163718800909
+      ]
+    },
+    "frozen": {
+      "attempted": 500,
+      "eligible": 500,
+      "correct": 347,
+      "execution_accuracy": 0.694,
+      "valid": 500,
+      "valid_rate": 1.0,
+      "mean_ms": 1.172528,
+      "wall_seconds": 0.744,
+      "errors": {
+        "result_mismatch": 135,
+        "correct": 347,
+        "incorrect_empty_result": 18
+      },
+      "wilson_95": [
+        0.6522552196320552,
+        0.7327865362688626
+      ]
+    },
+    "paired_vs_heuristic": {
+      "eligible": 500,
+      "candidate_only_correct": 58,
+      "baseline_only_correct": 32,
+      "difference_pp": 5.2,
+      "mcnemar_exact_two_sided_p": 0.008045928133225098
+    },
+    "paired_vs_frozen": {
+      "eligible": 500,
+      "candidate_only_correct": 41,
+      "baseline_only_correct": 20,
+      "difference_pp": 4.2,
+      "mcnemar_exact_two_sided_p": 0.009853448195259264
+    },
+    "selected_checkpoint": "initial-3epochs"
+  },
+  "quantization": {
+    "threads": 4,
+    "batch": 32,
+    "variants": {
+      "fp32": {
+        "attempted": 500,
+        "eligible": 500,
+        "correct": 368,
+        "execution_accuracy": 0.736,
+        "valid": 500,
+        "valid_rate": 1.0,
+        "mean_ms": 1.228352,
+        "wall_seconds": 0.763,
+        "errors": {
+          "result_mismatch": 123,
+          "correct": 368,
+          "incorrect_empty_result": 9
+        },
+        "serialized_state_bytes": 17837431
+      },
+      "int8": {
+        "attempted": 500,
+        "eligible": 500,
+        "correct": 372,
+        "execution_accuracy": 0.744,
+        "valid": 500,
+        "valid_rate": 1.0,
+        "mean_ms": 0.850336,
+        "wall_seconds": 0.566,
+        "errors": {
+          "result_mismatch": 119,
+          "correct": 372,
+          "incorrect_empty_result": 9
+        },
+        "serialized_state_bytes": 16418431
+      },
+      "int4": {
+        "attempted": 500,
+        "eligible": 500,
+        "correct": 363,
+        "execution_accuracy": 0.726,
+        "valid": 500,
+        "valid_rate": 1.0,
+        "mean_ms": 1.550392,
+        "wall_seconds": 0.928,
+        "errors": {
+          "result_mismatch": 130,
+          "correct": 363,
+          "incorrect_empty_result": 7
+        },
+        "serialized_state_bytes": 16180987
+      }
+    },
+    "note": "Batched forward+decode latency, no table preprocessing/execution. Dynamic INT8 linear kernels; INT4 packed storage, FP32 compute. Embeddings FP32; state bytes include serialization overhead."
+  },
+  "total_distinct_test_tables": 1000,
+  "model": "BERT-Tiny last-layer partial fine-tuning (not Qwen LoRA)",
+  "trainable_fraction": 0.0636154981735373,
+  "dataset_protocol": "Official table-disjoint splits; 5,000 train, 250 development, two disjoint 500-table test samples. Canonical SQL on JSON source table values via isolated SQLite. Value candidates from table/question, neither reference answers nor SQL used for inference."
+}

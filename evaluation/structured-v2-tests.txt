@@ -1,0 +1,52 @@
+<workspace>/.schematune-runtime/deps/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_bad_shape (test_api.ApiContract.test_bad_shape) ... ok
+test_health (test_api.ApiContract.test_health) ... ok
+test_reject_write (test_api.ApiContract.test_reject_write) ... ok
+test_structured_sql (test_api.ApiContract.test_structured_sql) ... ok
+test_aggregate (test_core.DataTests.test_aggregate) ... ok
+test_fewshot (test_core.DataTests.test_fewshot) ... ok
+test_nonfinite (test_core.DataTests.test_nonfinite) ... ok
+test_numeric_normalization (test_core.DataTests.test_numeric_normalization) ... ok
+test_prompt_no_gold (test_core.DataTests.test_prompt_no_gold) ... ok
+test_sample_unique_deterministic (test_core.DataTests.test_sample_unique_deterministic) ... ok
+test_unknown_op (test_core.DataTests.test_unknown_op) ... ok
+test_comparison_rejects_mismatch (test_core.EvalTests.test_comparison_rejects_mismatch) ... ok
+test_excludes_gold_error (test_core.EvalTests.test_excludes_gold_error) ... ok
+test_duplicates (test_core.SQLTests.test_duplicates) ... ok
+test_empty_diagnostic (test_core.SQLTests.test_empty_diagnostic) ... ok
+test_explanation (test_core.SQLTests.test_explanation) ... ok
+test_fenced (test_core.SQLTests.test_fenced) ... ok
+test_order_independent (test_core.SQLTests.test_order_independent) ... ok
+test_reject_extension (test_core.SQLTests.test_reject_extension) ... ok
+test_reject_metadata (test_core.SQLTests.test_reject_metadata) ... ok
+test_reject_multiple (test_core.SQLTests.test_reject_multiple) ... ok
+test_reject_readfile (test_core.SQLTests.test_reject_readfile) ... ok
+test_reject_write (test_core.SQLTests.test_reject_write) ... ok
+test_row_limit (test_core.SQLTests.test_row_limit) ... ok
+test_select (test_core.SQLTests.test_select) ... ok
+test_sql_whitespace (test_core.SQLTests.test_sql_whitespace) ... ok
+test_string_case (test_core.SQLTests.test_string_case) ... ok
+test_candidate_link (test_structured.StructuredTests.test_candidate_link) ... ok
+test_csv_and_inference_limits (test_structured.StructuredTests.test_csv_and_inference_limits) ... ok
+test_escaped_sql_literal (test_structured.StructuredTests.test_escaped_sql_literal) ... ok
+test_int4_pack (test_structured.StructuredTests.test_int4_pack) ... ok
+test_invalid_column (test_structured.StructuredTests.test_invalid_column) ... ok
+test_number_and_escaping (test_structured.StructuredTests.test_number_and_escaping) ... ok
+test_numeric_normalization (test_structured.StructuredTests.test_numeric_normalization) ... ok
+test_threshold_not_in_rows (test_structured.StructuredTests.test_threshold_not_in_rows) ... ok
+test_compact_loss_equivalence_and_grad (test_training.TrainingTests.test_compact_loss_equivalence_and_grad) ... Sliding Window Attention is enabled but not implemented for `sdpa`; unexpected results may be encountered.
+ok
+test_masking_and_padding (test_training.TrainingTests.test_masking_and_padding) ... ok
+
+----------------------------------------------------------------------
+Ran 37 tests in 25.275s
+
+OK
+
+live checkpoint API 200 {'sql': 'SELECT MAX(c1) FROM data;', 'latency_ms': 6.74, 'generated_tokens': None, 'schema_mapping': {'c0': 'Team', 'c1': 'Score'}, 'execution_ok': True, 'rows': [[18.0]], 'error': None}
+Gradio inference ('SELECT MAX(c1) FROM data;', {'schema_mapping': {'c0': 'Team', 'c1': 'Score'}, 'rows': [(18.0,)], 'ok': True, 'error': None, 'translation_ms': 8.03})
+Gradio UI built: 8 components
+Gradio HTTP status 200
+Closing server running on port: 7861
+Initial Gradio import failed due to the host SOCKS proxy; retry with proxy environment unset succeeded. Actual trained checkpoint used, no mock. Docker executable unavailable locally; CI smoke job is provided.
