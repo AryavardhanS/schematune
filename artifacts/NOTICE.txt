@@ -1,0 +1,1 @@
+SchemaTune LoRA adapter deltas are produced from the Apache-2.0 Qwen2.5-0.5B-Instruct model; use in accordance with its model license. They do not contain the pretrained base-model checkpoint. See README.md for limitations and evaluation protocol.
