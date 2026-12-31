@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+data/
+models/
+runs/
+mlruns/
+*.egg-info/
+.env
+*.safetensors
+*.bin
+*.pt
+*.db
+*.tar.bz2
+!evaluation/
