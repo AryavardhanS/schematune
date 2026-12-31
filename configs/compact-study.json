@@ -1,0 +1,18 @@
+{
+  "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+  "seed": 42,
+  "train_n": 8,
+  "dev_n": 2,
+  "steps": 2,
+  "accumulation": 2,
+  "batch_size": 2,
+  "max_len": 256,
+  "last_layers": 4,
+  "study": [
+    {"name":"smol-r4","mode":"lora","rank":4,"alpha":8,"lr":0.001},
+    {"name":"smol-r8","mode":"lora","rank":8,"alpha":16,"lr":0.001},
+    {"name":"smol-r8-low-lr","mode":"lora","rank":8,"alpha":16,"lr":0.0003},
+    {"name":"smol-full","mode":"full","rank":8,"alpha":16,"lr":0.0001}
+  ]
+}

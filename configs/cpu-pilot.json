@@ -1,0 +1,17 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "steps": 16,
+  "train_n": 64,
+  "dev_n": 4,
+  "accumulation": 4,
+  "batch_size": 1,
+  "max_len": 256,
+  "seed": 42,
+  "threads": 6,
+  "last_layers": 4,
+  "target_modules": ["q_proj","v_proj"],
+  "rank": 8,
+  "alpha": 16,
+  "lr": 0.001,
+  "checkpoint_every": 4
+}
